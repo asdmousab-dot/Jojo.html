@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى أجمل بنت بالعالم ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-x:hidden;display:grid;place-items:center;font-family:Tahoma,Arial,sans-serif;color:white;text-align:center;background:radial-gradient(circle at top,#8b245d,#32112f 60%,#10091d)}
+.glow{position:fixed;inset:-30%;pointer-events:none;background:radial-gradient(circle,#ff4d9d33,transparent 55%);animation:pulse 4s infinite alternate}
+.card{position:relative;z-index:2;width:min(92%,650px);margin:25px auto;padding:35px 22px;border:1px solid #ffffff44;border-radius:28px;background:#ffffff15;backdrop-filter:blur(12px);box-shadow:0 20px 80px #0005;animation:appear 1.2s ease}
+.big-heart{font-size:65px;animation:heartbeat 1.2s infinite}
+h1{font-size:clamp(26px,6vw,40px);color:#ffd2e5;margin:15px 0 25px}
+#message{min-height:200px;font-size:clamp(17px,4vw,21px);line-height:2.2;white-space:pre-line}
+.signature{margin-top:25px;color:#ffc0dc;font-size:20px;font-weight:bold}
+.heart{position:fixed;bottom:-50px;z-index:1;animation:floatUp linear forwards;pointer-events:none}
+button{margin-top:25px;border:0;border-radius:999px;padding:14px 28px;color:#68143f;background:#ffd2e5;font-size:17px;font-weight:bold;cursor:pointer;box-shadow:0 5px 20px #ff8fbd55;transition:.3s}
+button:hover{transform:scale(1.08)}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{to{transform:scale(1.15);opacity:.65}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<main class="card">
+  <div class="big-heart">💗</div>
+  <h1>إلى أجمل بنت بالعالم</h1>
+  <div id="message"></div>
+  <div class="signature">بحبك يا نور عيوني ❤️🥺</div>
+  <button onclick="replay()">اقرئيها من جديد 💌</button>
+</main>
+<script>
+const apology = `ياعمري انتي ياتاج راسي و كل حياتي ❤️
+
+حقك عليي يانور عيوني حقك على راسي ياتاج راسي و كل دنيتي 🥺
+
+ماكان قصدي زعلك ياعمري و زعلك عندي بالكون كله والله بتمنى تسامحيني و تغفريلي غلطتي ياروحي انتي
+
+انا اسف من كل قلبي و بتمنى تسامحيني معك حق تزعلي و معك حق بكل شي بعرف كتير منيح شو هو شعور الغيرة
+
+انا اسف عاللي صار ياعمري ياليلية قلبي و كل حياتي
+
+سامحيني ياعمري 🥺🥺🥺🥺🖤`;
+let timer;
+function replay(){
+  clearInterval(timer);
+  const el=document.getElementById("message");
+  el.textContent="";
+  let i=0;
+  timer=setInterval(()=>{
+    el.textContent+=apology.charAt(i++);
+    if(i>=apology.length) clearInterval(timer);
+  },45);
+}
+function makeHeart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.textContent=["💗","💖","💕","❤️","💘","🦋","✨","🌹","🥺"][Math.floor(Math.random()*9)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(18+Math.random()*25)+"px";
+  h.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),10500);
+}
+replay();
+setInterval(makeHeart,420);
+</script>
+</body>
+</html>
